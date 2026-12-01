@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matheesha Herath — IT Operations & Software Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Matheesha Herath — Final-year BSc (Hons) IT undergraduate at University of Kelaniya. Balanced across IT Operations, Enterprise Platforms (Salesforce), and Software Engineering."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <!-- Top Console Navigation -->
+    <header class="console-header">
+      <div class="container console-header__inner">
+        <a href="#overview" class="brand-prompt" aria-label="Matheesha Herath Home">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="mono">matheesha@ops-dev</span><span class="mono muted">:~$</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#skills">Capabilities</a>
+          <a href="#projects">Projects</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lens-switcher" role="group" aria-label="Portfolio role focus">
+            <button type="button" class="lens-btn is-active" data-lens="balanced">
+              Balanced
+            </button>
+            <button type="button" class="lens-btn" data-lens="ops">
+              IT Ops
+            </button>
+            <button type="button" class="lens-btn" data-lens="swe">
+              Software
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="cmd-trigger"
+            class="cmd-trigger"
+            aria-label="Open command palette"
+            title="Open Command Palette (Ctrl+K)"
+          >
+            <span class="mono">Command</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-shell">
+      <!-- OVERVIEW BENTO ROW -->
+      <section id="overview" class="section">
+        <div class="bento-grid bento-hero">
+          <!-- Hero Identity Card -->
+          <article class="bento-card span-8 hero-card">
+            <div class="card-bar">
+              <span class="mono card-tag">sys.profile // kelaniya-lk</span>
+              <span class="status-pill" id="hero-status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-status-text">Open to IT Ops & Software Roles</span>
+              </span>
+            </div>
+
+            <div class="hero-body">
+              <h1 class="hero-title">Matheesha Herath</h1>
+              <p class="hero-headline" id="hero-headline">
+                IT Undergraduate · Systems, Enterprise Platforms & Software Builder
+              </p>
+              <p class="hero-summary" id="hero-summary">
+                Final-year BSc (Hons) IT student at the University of Kelaniya and former Software Engineer Intern at CodeTerriers. Experienced across Salesforce enterprise modules, full-stack web & SQL systems, Python pipelines, and collaborative Git workflows.
+              </p>
+
+              <div class="hero-highlights" id="hero-highlights" aria-label="Highlighted capabilities"></div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">Explore Projects</a>
+              <button type="button" id="copy-email-btn" class="btn btn-secondary">
+                Copy Email
+              </button>
+              <a
+                href="https://github.com/MatheeshaDanindu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/matheesha-herath"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://www.salesforce.com/trailblazer/matheeshaherath"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                Trailblazer ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Telemetry / Quick Spec Card -->
+          <aside class="bento-card span-4 telemetry-card" aria-label="Quick profile telemetry">
+            <div class="card-bar">
+              <span class="mono card-tag">telemetry // status</span>
+              <span class="mono muted">LIVE</span>
+            </div>
+
+            <dl class="telemetry-list" id="telemetry-list"></dl>
+
+            <div class="telemetry-footer">
+              <p class="mono muted lens-tip">
+                Tip: Share tailored views with <code>?focus=ops</code> or <code>?focus=swe</code>
+              </p>
+              <button type="button" id="copy-lens-url-btn" class="btn btn-sm btn-secondary">
+                Copy Current View Link
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CAPABILITIES BENTO ROW -->
+      <section id="skills" class="section">
+        <div class="section-head">
+          <div>
+            <span class="mono section-kicker">01 // CAPABILITY MATRIX</span>
+            <h2 class="section-title">Technical & Operational Stack</h2>
+          </div>
+          <p class="section-sub">
+            Organized across enterprise platforms, databases, web/mobile builds, and research tooling.
+          </p>
+        </div>
+
+        <div class="bento-grid bento-skills" id="skills-grid"></div>
+      </section>
+
+      <!-- PROJECTS CONSOLE -->
+      <section id="projects" class="section">
+        <div class="section-head section-head--wrap">
+          <div>
+            <span class="mono section-kicker">02 // SYSTEM & BUILD LOG</span>
+            <h2 class="section-title">Selected Projects</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+            <button type="button" class="filter-btn is-active" data-filter="all">
+              All <span class="count" id="count-all">10</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="web-systems">
+              Web & Systems
+            </button>
+            <button type="button" class="filter-btn" data-filter="enterprise-ops">
+              Enterprise & Ops
+            </button>
+            <button type="button" class="filter-btn" data-filter="python-hpc">
+              Python & HPC
+            </button>
+            <button type="button" class="filter-btn" data-filter="mobile-xr">
+              Mobile & XR
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-grid bento-projects" id="projects-grid"></div>
+      </section>
+
+      <!-- EXPERIENCE & CREDENTIALS BENTO -->
+      <section id="credentials" class="section">
+        <div class="section-head">
+          <div>
+            <span class="mono section-kicker">03 // VERIFIED CREDENTIALS</span>
+            <h2 class="section-title">Experience, Research & Certifications</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid bento-credentials">
+          <!-- Experience -->
+          <article class="bento-card span-6" id="experience-card">
+            <div class="card-bar">
+              <span class="mono card-tag">exp.log // industry</span>
+              <span class="mono accent-cyan">2025 – 2026</span>
+            </div>
+            <div id="experience-content"></div>
+          </article>
+
+          <!-- Publication -->
+          <article class="bento-card span-6" id="publication-card">
+            <div class="card-bar">
+              <span class="mono card-tag">pub.record // research</span>
+              <span class="mono accent-amber">DRC 2026</span>
+            </div>
+            <div id="publication-content"></div>
+          </article>
+
+          <!-- Certifications -->
+          <article class="bento-card span-4" id="certifications-card">
+            <div class="card-bar">
+              <span class="mono card-tag">certs.verify // salesforce</span>
+              <span class="mono accent-emerald">3 ACTIVE</span>
+            </div>
+            <div id="certifications-content"></div>
+          </article>
+
+          <!-- Education -->
+          <article class="bento-card span-4" id="education-card">
+            <div class="card-bar">
+              <span class="mono card-tag">edu.track // academic</span>
+              <span class="mono muted">KELANIYA</span>
+            </div>
+            <div id="education-content"></div>
+          </article>
+
+          <!-- Achievements & Leadership -->
+          <article class="bento-card span-4" id="achievements-card">
+            <div class="card-bar">
+              <span class="mono card-tag">leadership // recognition</span>
+              <span class="mono muted">COMMUNITY</span>
+            </div>
+            <div id="achievements-content"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT FOOTER CONSOLE -->
+      <section id="contact" class="section section-contact">
+        <article class="bento-card contact-card">
+          <div class="contact-main">
+            <span class="mono section-kicker">04 // CONNECT</span>
+            <h2 class="section-title">Let’s Talk About IT Ops or Software Roles</h2>
+            <p class="section-sub">
+              Available for graduate positions, junior IT operations / platform support, and software engineering roles starting late 2026.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:matheeshadanindu@gmail.com" class="btn btn-primary">
+              matheeshadanindu@gmail.com
+            </a>
+            <button type="button" id="footer-copy-email" class="btn btn-secondary">
+              Copy Email
+            </button>
+            <a
+              href="https://github.com/MatheeshaDanindu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/matheesha-herath"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="mono muted">Matheesha Herath · BSc (Hons) IT · Sri Lanka</span>
+        <span class="mono muted">Press <kbd>Ctrl+K</kbd> for quick navigation</span>
+      </div>
+    </footer>
+
+    <!-- Project Spec Modal -->
+    <div id="spec-modal" class="modal-backdrop" hidden aria-hidden="true">
+      <div
+        class="modal-panel spec-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="spec-modal-title"
+      >
+        <div class="modal-header">
+          <span class="mono card-tag" id="spec-modal-meta">SPEC // PROJECT</span>
+          <button type="button" class="modal-close" id="spec-modal-close" aria-label="Close modal">
+            Esc
+          </button>
+        </div>
+        <div class="modal-body" id="spec-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Command Palette Modal -->
+    <div id="cmd-modal" class="modal-backdrop" hidden aria-hidden="true">
+      <div
+        class="modal-panel cmd-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+      >
+        <div class="cmd-input-wrap">
+          <span class="mono accent-cyan">&gt;</span>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="Type a command, project, or focus (e.g. ops, nuwaraeliya, email)..."
+            autocomplete="off"
+          />
+          <button type="button" class="modal-close" id="cmd-close" aria-label="Close palette">
+            Esc
+          </button>
+        </div>
+        <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>
