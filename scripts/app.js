@@ -156,6 +156,8 @@ function getSortedFilteredProjects() {
 function renderProjects() {
   const grid = document.getElementById("projects-grid");
   document.getElementById("count-all").textContent = String(PROJECTS.length);
+  const videoCount = PROJECTS.filter((p) => p.category === "video-motion").length;
+  document.getElementById("count-video").textContent = String(videoCount);
 
   const items = getSortedFilteredProjects();
   const cards = items.map((proj) => {
@@ -171,17 +173,44 @@ function renderProjects() {
     const title = el("h3", "project-title", proj.title);
     const summary = el("p", "project-summary", proj.summary);
 
+    topWrap.append(topBar, title);
+
+    if (proj.thumbnail) {
+      const thumbBtn = el("button", "video-thumb");
+      thumbBtn.type = "button";
+      thumbBtn.setAttribute("aria-label", `Preview ${proj.title}`);
+      thumbBtn.addEventListener("click", () => openSpecModal(proj));
+
+      const img = el("img");
+      img.src = proj.thumbnail;
+      img.alt = `${proj.title} YouTube thumbnail`;
+      img.loading = "lazy";
+
+      const badge = el(
+        "span",
+        "video-play-badge mono",
+        proj.isShort ? "▶ PLAY SHORT" : "▶ PLAY PREVIEW"
+      );
+
+      thumbBtn.append(img, badge);
+      topWrap.append(thumbBtn);
+    }
+
     const bullets = el("ul", "bullet-list");
     bullets.append(...proj.highlights.slice(0, 2).map((b) => el("li", "", b)));
 
-    topWrap.append(topBar, title, summary, bullets);
+    topWrap.append(summary, bullets);
 
     const footer = el("div", "project-footer");
     const stackWrap = el("div", "chip-grid");
     stackWrap.append(...proj.stack.slice(0, 5).map((t) => el("span", "chip", t)));
 
     const actions = el("div", "project-actions");
-    const inspectBtn = el("button", "btn btn-sm btn-secondary", "Inspect Spec");
+    const inspectBtn = el(
+      "button",
+      "btn btn-sm btn-secondary",
+      proj.youtubeId ? "Watch & Details" : "Inspect Spec"
+    );
     inspectBtn.type = "button";
     inspectBtn.addEventListener("click", () => openSpecModal(proj));
 
@@ -193,6 +222,12 @@ function renderProjects() {
       repoLink.target = "_blank";
       repoLink.rel = "noopener noreferrer";
       actions.append(repoLink);
+    } else if (proj.mediaUrl) {
+      const mediaLink = el("a", "project-link", proj.mediaLabel || "Watch Video ↗");
+      mediaLink.href = proj.mediaUrl;
+      mediaLink.target = "_blank";
+      mediaLink.rel = "noopener noreferrer";
+      actions.append(mediaLink);
     } else {
       actions.append(el("span", "mono muted", "Academic Team Build"));
     }
@@ -270,13 +305,35 @@ function openSpecModal(proj) {
 
   const summary = el("p", "project-summary", proj.summary);
 
-  const sectionLabel = el("p", "mono card-tag", "ARCHITECTURE & CONTRIBUTIONS");
+  const nodes = [title, summary];
+
+  if (proj.youtubeId) {
+    const embedWrap = el(
+      "div",
+      `video-embed${proj.isShort ? " video-embed--short" : ""}`
+    );
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube.com/embed/${proj.youtubeId}`;
+    iframe.title = `${proj.title} — YouTube video player`;
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+    embedWrap.append(iframe);
+    nodes.push(embedWrap);
+  }
+
+  const sectionLabel = el(
+    "p",
+    "mono card-tag",
+    proj.youtubeId ? "PRODUCTION & EDITING NOTES" : "ARCHITECTURE & CONTRIBUTIONS"
+  );
   const list = el("ul", "bullet-list");
   list.append(...proj.highlights.map((h) => el("li", "", h)));
 
   const stackLabel = el("p", "mono card-tag");
   stackLabel.style.marginTop = "18px";
-  stackLabel.textContent = "TECHNOLOGIES";
+  stackLabel.textContent = proj.youtubeId ? "TOOLS & FORMAT" : "TECHNOLOGIES";
 
   const stackChips = el("div", "chip-grid");
   stackChips.append(...proj.stack.map((s) => el("span", "chip chip--accent", s)));
@@ -289,15 +346,23 @@ function openSpecModal(proj) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     actionRow.append(link);
+  } else if (proj.mediaUrl) {
+    const link = el("a", "btn btn-primary", "Open on YouTube ↗");
+    link.href = proj.mediaUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    actionRow.append(link);
   }
 
-  body.replaceChildren(title, summary, sectionLabel, list, stackLabel, stackChips, actionRow);
+  nodes.push(sectionLabel, list, stackLabel, stackChips, actionRow);
+  body.replaceChildren(...nodes);
   modal.hidden = false;
   modal.setAttribute("aria-hidden", "false");
 }
 
 function closeSpecModal() {
   const modal = document.getElementById("spec-modal");
+  document.getElementById("spec-modal-body").replaceChildren();
   modal.hidden = true;
   modal.setAttribute("aria-hidden", "true");
 }
@@ -365,9 +430,26 @@ function buildCommands() {
       run: () => window.open(PROFILE.links.linkedin, "_blank", "noopener,noreferrer"),
     },
     {
+      label: "Filter Projects: Video & Motion",
+      group: "FILTER",
+      run: () => {
+        state.filter = "video-motion";
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.toggle("is-active", b.dataset.filter === "video-motion"));
+        renderProjects();
+        document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+      },
+    },
+    {
       label: "Open Salesforce Trailblazer",
       group: "LINK",
       run: () => window.open(PROFILE.links.trailblazer, "_blank", "noopener,noreferrer"),
+    },
+    {
+      label: "Open YouTube Channel",
+      group: "LINK",
+      run: () => window.open(PROFILE.links.youtube, "_blank", "noopener,noreferrer"),
     },
   ];
 
