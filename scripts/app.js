@@ -338,8 +338,13 @@ function renderProjects() {
     return;
   }
 
-  const cards = items.map((proj) => {
-    const card = el("article", "bento-card project-card");
+  const cards = items.map((proj, idx) => {
+    const isVideo = proj.category === "video-motion";
+    const card = el(
+      "article",
+      `bento-card project-card${isVideo ? " project-card--video" : ""}`
+    );
+    card.style.setProperty("--stagger-i", String(Math.min(idx, 8)));
 
     const topWrap = el("div");
     const topBar = el("div", "project-top");
@@ -753,17 +758,17 @@ function initEffects() {
     card.style.setProperty("--my", `${e.clientY - rect.top}px`);
   });
 
-  // Scroll progress bar + active nav link
+  // Scroll progress bar + active nav link + chapter rail
   const progressBar = document.getElementById("scroll-progress");
   const sections = [...document.querySelectorAll("main section[id]")];
-  const navLinks = [...document.querySelectorAll(".nav-links a[data-nav]")];
+  const navLinks = [...document.querySelectorAll(".nav-links a[data-nav], .chapter-rail a[data-nav]")];
 
   const onScroll = () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 0 ? Math.min((window.scrollY / maxScroll) * 100, 100) : 0;
     progressBar.style.width = `${pct}%`;
 
-    const offset = window.scrollY + 140;
+    const offset = window.scrollY + 180;
     let activeId = sections[0]?.id;
     for (const sec of sections) {
       if (sec.offsetTop <= offset) activeId = sec.id;
@@ -776,7 +781,12 @@ function initEffects() {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Reveal observer
+  // Reveal observer (make hero visible immediately on initial paint)
+  const heroBand = document.getElementById("overview");
+  if (heroBand) {
+    requestAnimationFrame(() => heroBand.classList.add("is-visible"));
+  }
+
   const revealTargets = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -796,7 +806,7 @@ function initEffects() {
   }
 
   window.addEventListener("resize", () => {
-    drawDomainRadar(document.getElementById("domain-radar"), state.lens);
+    drawDomainRadar(document.getElementById("domain-radar"), state.lens, false);
   });
 }
 

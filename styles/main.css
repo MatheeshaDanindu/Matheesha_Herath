@@ -270,26 +270,344 @@ kbd {
   color: var(--text-primary);
 }
 
-/* Main Layout & Bento Grid */
+/* Main Layout & Full-Bleed Section Bands */
 .main-shell {
-  padding-top: 28px;
-  padding-bottom: 56px;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
-.section {
-  margin-bottom: 52px;
-  scroll-margin-top: 90px;
+.band {
+  position: relative;
+  padding: 74px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.11);
+  scroll-margin-top: 64px;
+  overflow: hidden;
 }
 
-[data-reveal] {
+.band--hero {
+  padding: 36px 0 70px;
+  background: transparent;
+}
+
+.band--skills {
+  background-color: #0a111d;
+  background-image: radial-gradient(rgba(56, 189, 248, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.band--blueprints {
+  background-color: #070d17;
+  background-image: linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.band--projects {
+  background-color: #0c101d;
+  background-image: radial-gradient(
+      ellipse 520px 260px at 12% 10%,
+      rgba(56, 189, 248, 0.08),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 460px 240px at 90% 85%,
+      rgba(245, 158, 11, 0.07),
+      transparent 70%
+    );
+}
+
+.band--credentials {
+  background-color: #0e121b;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.025) 0,
+    rgba(245, 158, 11, 0.025) 1px,
+    transparent 1px,
+    transparent 26px
+  );
+}
+
+.band--console {
+  background-color: #05080d;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(16, 185, 129, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 100% 6px;
+  border-bottom: none;
+}
+
+/* Chapter Headers & Dividers */
+.chapter-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  white-space: nowrap;
+}
+
+.chapter-badge--amber {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+.chapter-badge--emerald {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+.chapter-rule {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.45), rgba(148, 163, 184, 0.08));
+}
+
+.chapter-rule--amber {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.45), rgba(148, 163, 184, 0.08));
+}
+
+.chapter-rule--emerald {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.45), rgba(148, 163, 184, 0.08));
+}
+
+/* Floating Desktop Chapter Rail */
+.chapter-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rail-dot {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  background: rgba(13, 18, 28, 0.85);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.rail-dot:hover,
+.rail-dot.is-active {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.14);
+  transform: scale(1.08);
+}
+
+.rail-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 38px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(7, 10, 15, 0.94);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  white-space: nowrap;
   opacity: 0;
-  transform: translateY(14px);
+  pointer-events: none;
+  transform: translateX(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.rail-dot:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (min-width: 1340px) {
+  .chapter-rail {
+    display: flex;
+  }
+}
+
+/* Per-Section Distinct Entrance Animations */
+[data-reveal] .section-head,
+[data-reveal] .chapter-head {
+  opacity: 0;
+  transform: translateY(12px);
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-[data-reveal].is-visible {
+[data-reveal].is-visible .section-head,
+[data-reveal].is-visible .chapter-head {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* 00: Hero Rise & Right Telemetry Slide */
+[data-anim="hero-rise"] .hero-card {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-anim="hero-rise"] .telemetry-card {
+  opacity: 0;
+  transform: translateX(26px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+[data-anim="hero-rise"].is-visible .hero-card,
+[data-anim="hero-rise"].is-visible .telemetry-card {
+  opacity: 1;
+  transform: none;
+}
+
+/* 01: Alternating Deck Slide (Left & Right) */
+[data-anim="deck-slide"] .skill-card {
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+[data-anim="deck-slide"] .skill-card:nth-child(odd) {
+  transform: translateX(-28px);
+}
+
+[data-anim="deck-slide"] .skill-card:nth-child(even) {
+  transform: translateX(28px);
+}
+
+[data-anim="deck-slide"].is-visible .skill-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-anim="deck-slide"].is-visible .skill-card:nth-child(2) { transition-delay: 80ms; }
+[data-anim="deck-slide"].is-visible .skill-card:nth-child(3) { transition-delay: 160ms; }
+[data-anim="deck-slide"].is-visible .skill-card:nth-child(4) { transition-delay: 240ms; }
+
+/* 02: Blueprint Scale + Sequential Architecture Node Draw */
+[data-anim="blueprint-draw"] .flagship-card {
+  opacity: 0;
+  transform: scale(0.94) translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+[data-anim="blueprint-draw"].is-visible .flagship-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+[data-anim="blueprint-draw"].is-visible .flagship-card:nth-child(2) { transition-delay: 100ms; }
+[data-anim="blueprint-draw"].is-visible .flagship-card:nth-child(3) { transition-delay: 200ms; }
+
+[data-anim="blueprint-draw"] .arch-node {
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+[data-anim="blueprint-draw"].is-visible .arch-node {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+[data-anim="blueprint-draw"].is-visible .arch-node:nth-child(1) { transition-delay: 180ms; }
+[data-anim="blueprint-draw"].is-visible .arch-node:nth-child(3) { transition-delay: 280ms; }
+[data-anim="blueprint-draw"].is-visible .arch-node:nth-child(5) { transition-delay: 380ms; }
+[data-anim="blueprint-draw"].is-visible .arch-node:nth-child(7) { transition-delay: 480ms; }
+
+/* 03: Cascade Zoom on Projects */
+[data-anim="cascade-zoom"] .project-card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+[data-anim="cascade-zoom"].is-visible .project-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: calc(var(--stagger-i, 0) * 45ms);
+}
+
+.project-card--video {
+  border-top: 2px solid rgba(245, 158, 11, 0.5);
+}
+
+.project-card--video .project-index {
+  color: var(--accent-amber);
+}
+
+/* 04: Perspective Unfold on Credentials */
+[data-anim="perspective-unfold"] .bento-credentials .bento-card {
+  opacity: 0;
+  transform: perspective(900px) rotateX(9deg) translateY(22px);
+  transform-origin: top center;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+[data-anim="perspective-unfold"].is-visible .bento-credentials .bento-card {
+  opacity: 1;
+  transform: perspective(900px) rotateX(0deg) translateY(0);
+}
+
+[data-anim="perspective-unfold"].is-visible .bento-credentials .bento-card:nth-child(2) { transition-delay: 80ms; }
+[data-anim="perspective-unfold"].is-visible .bento-credentials .bento-card:nth-child(3) { transition-delay: 150ms; }
+[data-anim="perspective-unfold"].is-visible .bento-credentials .bento-card:nth-child(4) { transition-delay: 220ms; }
+[data-anim="perspective-unfold"].is-visible .bento-credentials .bento-card:nth-child(5) { transition-delay: 290ms; }
+
+/* 05: Terminal Boot & Contact Slide */
+[data-anim="terminal-boot"] .terminal-card {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.6s ease;
+}
+
+[data-anim="terminal-boot"] .contact-card-vertical {
+  opacity: 0;
+  transform: translateX(26px);
+  transition: opacity 0.55s ease 0.14s, transform 0.55s ease 0.14s;
+}
+
+[data-anim="terminal-boot"].is-visible .terminal-card {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.22), 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+[data-anim="terminal-boot"].is-visible .contact-card-vertical {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .section-head {
@@ -297,7 +615,7 @@ kbd {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .section-head--wrap {
@@ -1407,6 +1725,16 @@ kbd {
   }
 }
 
+@media (max-width: 760px) {
+  .band {
+    padding: 48px 0;
+  }
+
+  .band--hero {
+    padding: 24px 0 48px;
+  }
+}
+
 @media (max-width: 560px) {
   .cmd-trigger span {
     display: none;
@@ -1422,10 +1750,13 @@ kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  [data-reveal] .section-head,
+  [data-reveal] .chapter-head,
+  [data-anim] .bento-card,
+  [data-anim="blueprint-draw"] .arch-node {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .bento-card::before {

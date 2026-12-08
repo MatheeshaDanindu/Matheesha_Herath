@@ -87,10 +87,21 @@
       </nav>
     </header>
 
-    <main class="container main-shell">
-      <!-- OVERVIEW BENTO ROW -->
-      <section id="overview" class="section" data-reveal>
-        <div class="bento-grid bento-hero">
+    <!-- Floating Desktop Chapter Rail -->
+    <aside class="chapter-rail" aria-label="Section progress rail">
+      <a href="#overview" class="rail-dot is-active" data-nav="overview" data-label="00 Overview"><span>00</span></a>
+      <a href="#skills" class="rail-dot" data-nav="skills" data-label="01 Stack"><span>01</span></a>
+      <a href="#flagship" class="rail-dot" data-nav="flagship" data-label="02 Blueprints"><span>02</span></a>
+      <a href="#projects" class="rail-dot" data-nav="projects" data-label="03 Builds"><span>03</span></a>
+      <a href="#credentials" class="rail-dot" data-nav="credentials" data-label="04 Credentials"><span>04</span></a>
+      <a href="#console" class="rail-dot" data-nav="console" data-label="05 Console"><span>05</span></a>
+    </aside>
+
+    <main class="main-shell">
+      <!-- BAND 00: OVERVIEW HERO -->
+      <section id="overview" class="band band--hero" data-reveal data-anim="hero-rise">
+        <div class="container">
+          <div class="bento-grid bento-hero">
           <!-- Hero Identity Card -->
           <article class="bento-card span-8 hero-card">
             <div class="card-bar">
@@ -177,249 +188,275 @@
             </div>
           </aside>
         </div>
-      </section>
-
-      <!-- CAPABILITIES BENTO ROW -->
-      <section id="skills" class="section" data-reveal>
-        <div class="section-head section-head--wrap">
-          <div>
-            <span class="mono section-kicker">01 // INTERACTIVE CAPABILITY MATRIX</span>
-            <h2 class="section-title">Technical, Operational & Creative Stack</h2>
-          </div>
-          <p class="section-sub">
-            Click any skill chip to filter matching projects in the build log below.
-          </p>
-        </div>
-
-        <div class="bento-grid bento-skills" id="skills-grid"></div>
-      </section>
-
-      <!-- FLAGSHIP ARCHITECTURE BLUEPRINTS -->
-      <section id="flagship" class="section" data-reveal>
-        <div class="section-head section-head--wrap">
-          <div>
-            <span class="mono section-kicker">02 // SYSTEM BLUEPRINTS</span>
-            <h2 class="section-title">Flagship Architecture Spotlights</h2>
-          </div>
-          <p class="section-sub">
-            End-to-end engineering systems adapting highlights to your selected role lens.
-          </p>
-        </div>
-
-        <div class="bento-grid bento-flagship" id="flagship-grid"></div>
-      </section>
-
-      <!-- PROJECTS CONSOLE -->
-      <section id="projects" class="section" data-reveal>
-        <div class="section-head section-head--wrap">
-          <div>
-            <span class="mono section-kicker">03 // COMPLETE BUILD & PRODUCTION LOG</span>
-            <h2 class="section-title">Projects & Video Showcase</h2>
-          </div>
-
-          <div class="projects-toolbar">
-            <div class="search-box">
-              <span class="mono muted">/</span>
-              <input
-                type="search"
-                id="project-search"
-                placeholder="Search stack, project, or tool..."
-                aria-label="Search projects"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="filter-row">
-          <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
-            <button type="button" class="filter-btn is-active" data-filter="all">
-              All <span class="count" id="count-all">17</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="tech-only">
-              Tech & Ops <span class="count" id="count-tech">10</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="web-systems">
-              Web & Systems
-            </button>
-            <button type="button" class="filter-btn" data-filter="enterprise-ops">
-              Enterprise & Ops
-            </button>
-            <button type="button" class="filter-btn" data-filter="python-hpc">
-              Python & HPC
-            </button>
-            <button type="button" class="filter-btn" data-filter="mobile-xr">
-              Mobile & XR
-            </button>
-            <button type="button" class="filter-btn" data-filter="video-motion">
-              Video & Motion <span class="count" id="count-video">7</span>
-            </button>
-          </div>
-
-          <div id="active-skill-pill" class="active-skill-pill" hidden>
-            <span class="mono">Skill filter: <strong id="active-skill-name"></strong></span>
-            <button type="button" id="clear-skill-filter" aria-label="Clear skill filter">×</button>
-          </div>
-        </div>
-
-        <div class="bento-grid bento-projects" id="projects-grid"></div>
-      </section>
-
-      <!-- EXPERIENCE & CREDENTIALS BENTO -->
-      <section id="credentials" class="section" data-reveal>
-        <div class="section-head">
-          <div>
-            <span class="mono section-kicker">04 // VERIFIED CREDENTIALS</span>
-            <h2 class="section-title">Experience, Research & Certifications</h2>
-          </div>
-        </div>
-
-        <div class="bento-grid bento-credentials">
-          <!-- Experience -->
-          <article class="bento-card span-6" id="experience-card">
-            <div class="card-bar">
-              <span class="mono card-tag">exp.log // industry</span>
-              <span class="mono accent-cyan">2025 – 2026</span>
-            </div>
-            <div id="experience-content"></div>
-          </article>
-
-          <!-- Publication -->
-          <article class="bento-card span-6" id="publication-card">
-            <div class="card-bar">
-              <span class="mono card-tag">pub.record // research</span>
-              <span class="mono accent-amber">DRC 2026</span>
-            </div>
-            <div id="publication-content"></div>
-          </article>
-
-          <!-- Certifications -->
-          <article class="bento-card span-4" id="certifications-card">
-            <div class="card-bar">
-              <span class="mono card-tag">certs.verify // salesforce</span>
-              <span class="mono accent-emerald">3 ACTIVE</span>
-            </div>
-            <div id="certifications-content"></div>
-          </article>
-
-          <!-- Education -->
-          <article class="bento-card span-4" id="education-card">
-            <div class="card-bar">
-              <span class="mono card-tag">edu.track // academic</span>
-              <span class="mono muted">KELANIYA</span>
-            </div>
-            <div id="education-content"></div>
-          </article>
-
-          <!-- Achievements & Leadership -->
-          <article class="bento-card span-4" id="achievements-card">
-            <div class="card-bar">
-              <span class="mono card-tag">leadership // recognition</span>
-              <span class="mono muted">COMMUNITY</span>
-            </div>
-            <div id="achievements-content"></div>
-          </article>
         </div>
       </section>
 
-      <!-- INTERACTIVE OPS CONSOLE + CONTACT -->
-      <section id="console" class="section section-contact" data-reveal>
-        <div class="section-head">
-          <div>
-            <span class="mono section-kicker">05 // OPS TERMINAL & CONNECT</span>
-            <h2 class="section-title">Interactive Console & Direct Reach</h2>
+      <!-- BAND 01: CAPABILITY MATRIX -->
+      <section id="skills" class="band band--skills" data-reveal data-anim="deck-slide">
+        <div class="container">
+          <div class="chapter-head">
+            <span class="chapter-badge mono">01 // CAPABILITIES</span>
+            <div class="chapter-rule" aria-hidden="true"></div>
           </div>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Interactive Ops Terminal -->
-          <article class="bento-card span-7 terminal-card">
-            <div class="card-bar">
-              <span class="mono card-tag">shell // interactive-cli</span>
-              <div class="term-quick">
-                <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
-                <button type="button" class="term-chip" data-term-cmd="certs">certs</button>
-                <button type="button" class="term-chip" data-term-cmd="ls ops">ls ops</button>
-                <button type="button" class="term-chip" data-term-cmd="help">help</button>
-              </div>
-            </div>
-
-            <div class="term-output mono" id="term-output" aria-live="polite"></div>
-
-            <form class="term-form" id="term-form">
-              <label for="term-input" class="mono accent-emerald term-prompt">$</label>
-              <input
-                type="text"
-                id="term-input"
-                class="term-input mono"
-                placeholder="Type a command (e.g. focus ops, ls video, open nuwaraeliya)..."
-                autocomplete="off"
-              />
-              <button type="submit" class="btn btn-sm btn-secondary">Run</button>
-            </form>
-          </article>
-
-          <!-- Contact Card -->
-          <article id="contact" class="bento-card span-5 contact-card-vertical">
-            <div class="card-bar">
-              <span class="mono card-tag">connect // channels</span>
-              <span class="mono accent-emerald">READY</span>
-            </div>
-
+          <div class="section-head section-head--wrap">
             <div>
-              <h3 class="project-title">Let’s Discuss IT Ops, Dev, or Media</h3>
-              <p class="project-summary">
-                Open to graduate IT Operations, Enterprise Platform Support, Software Engineering, and Video/Motion collaborations.
-              </p>
+              <h2 class="section-title">Technical, Operational & Creative Stack</h2>
+            </div>
+            <p class="section-sub">
+              Click any skill chip to filter matching projects in the build log below.
+            </p>
+          </div>
+
+          <div class="bento-grid bento-skills" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- BAND 02: FLAGSHIP ARCHITECTURE BLUEPRINTS -->
+      <section id="flagship" class="band band--blueprints" data-reveal data-anim="blueprint-draw">
+        <div class="container">
+          <div class="chapter-head">
+            <span class="chapter-badge mono">02 // SYSTEM BLUEPRINTS</span>
+            <div class="chapter-rule" aria-hidden="true"></div>
+          </div>
+          <div class="section-head section-head--wrap">
+            <div>
+              <h2 class="section-title">Flagship Architecture Spotlights</h2>
+            </div>
+            <p class="section-sub">
+              End-to-end engineering systems adapting highlights to your selected role lens.
+            </p>
+          </div>
+
+          <div class="bento-grid bento-flagship" id="flagship-grid"></div>
+        </div>
+      </section>
+
+      <!-- BAND 03: PROJECTS & VIDEO PRODUCTION LAB -->
+      <section id="projects" class="band band--projects" data-reveal data-anim="cascade-zoom">
+        <div class="container">
+          <div class="chapter-head">
+            <span class="chapter-badge mono">03 // BUILD & PRODUCTION LOG</span>
+            <div class="chapter-rule" aria-hidden="true"></div>
+          </div>
+          <div class="section-head section-head--wrap">
+            <div>
+              <h2 class="section-title">Projects & Video Showcase</h2>
             </div>
 
-            <div class="contact-actions-stack">
-              <a href="mailto:matheeshadanindu@gmail.com" class="btn btn-primary">
-                matheeshadanindu@gmail.com
-              </a>
-              <div class="contact-pair">
-                <button type="button" id="footer-copy-email" class="btn btn-secondary">
-                  Copy Email
-                </button>
-                <button type="button" id="copy-ops-link" class="btn btn-secondary">
-                  Copy ?focus=ops
-                </button>
-              </div>
-              <div class="contact-links-row">
-                <a
-                  href="https://github.com/MatheeshaDanindu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost btn-sm"
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/matheesha-herath"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost btn-sm"
-                >
-                  LinkedIn ↗
-                </a>
-                <a
-                  href="https://www.salesforce.com/trailblazer/matheeshaherath"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost btn-sm"
-                >
-                  Trailblazer ↗
-                </a>
-                <a
-                  href="https://www.youtube.com/@matheeshadanindu8473"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost btn-sm"
-                >
-                  YouTube ↗
-                </a>
+            <div class="projects-toolbar">
+              <div class="search-box">
+                <span class="mono muted">/</span>
+                <input
+                  type="search"
+                  id="project-search"
+                  placeholder="Search stack, project, or tool..."
+                  aria-label="Search projects"
+                />
               </div>
             </div>
-          </article>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+              <button type="button" class="filter-btn is-active" data-filter="all">
+                All <span class="count" id="count-all">17</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="tech-only">
+                Tech & Ops <span class="count" id="count-tech">10</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="web-systems">
+                Web & Systems
+              </button>
+              <button type="button" class="filter-btn" data-filter="enterprise-ops">
+                Enterprise & Ops
+              </button>
+              <button type="button" class="filter-btn" data-filter="python-hpc">
+                Python & HPC
+              </button>
+              <button type="button" class="filter-btn" data-filter="mobile-xr">
+                Mobile & XR
+              </button>
+              <button type="button" class="filter-btn" data-filter="video-motion">
+                Video & Motion <span class="count" id="count-video">7</span>
+              </button>
+            </div>
+
+            <div id="active-skill-pill" class="active-skill-pill" hidden>
+              <span class="mono">Skill filter: <strong id="active-skill-name"></strong></span>
+              <button type="button" id="clear-skill-filter" aria-label="Clear skill filter">×</button>
+            </div>
+          </div>
+
+          <div class="bento-grid bento-projects" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- BAND 04: EXPERIENCE & CREDENTIALS -->
+      <section id="credentials" class="band band--credentials" data-reveal data-anim="perspective-unfold">
+        <div class="container">
+          <div class="chapter-head">
+            <span class="chapter-badge chapter-badge--amber mono">04 // VERIFIED CREDENTIALS</span>
+            <div class="chapter-rule chapter-rule--amber" aria-hidden="true"></div>
+          </div>
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Experience, Research & Certifications</h2>
+            </div>
+          </div>
+
+          <div class="bento-grid bento-credentials">
+            <!-- Experience -->
+            <article class="bento-card span-6" id="experience-card">
+              <div class="card-bar">
+                <span class="mono card-tag">exp.log // industry</span>
+                <span class="mono accent-cyan">2025 – 2026</span>
+              </div>
+              <div id="experience-content"></div>
+            </article>
+
+            <!-- Publication -->
+            <article class="bento-card span-6" id="publication-card">
+              <div class="card-bar">
+                <span class="mono card-tag">pub.record // research</span>
+                <span class="mono accent-amber">DRC 2026</span>
+              </div>
+              <div id="publication-content"></div>
+            </article>
+
+            <!-- Certifications -->
+            <article class="bento-card span-4" id="certifications-card">
+              <div class="card-bar">
+                <span class="mono card-tag">certs.verify // salesforce</span>
+                <span class="mono accent-emerald">3 ACTIVE</span>
+              </div>
+              <div id="certifications-content"></div>
+            </article>
+
+            <!-- Education -->
+            <article class="bento-card span-4" id="education-card">
+              <div class="card-bar">
+                <span class="mono card-tag">edu.track // academic</span>
+                <span class="mono muted">KELANIYA</span>
+              </div>
+              <div id="education-content"></div>
+            </article>
+
+            <!-- Achievements & Leadership -->
+            <article class="bento-card span-4" id="achievements-card">
+              <div class="card-bar">
+                <span class="mono card-tag">leadership // recognition</span>
+                <span class="mono muted">COMMUNITY</span>
+              </div>
+              <div id="achievements-content"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 05: INTERACTIVE OPS CONSOLE + CONTACT -->
+      <section id="console" class="band band--console" data-reveal data-anim="terminal-boot">
+        <div class="container">
+          <div class="chapter-head">
+            <span class="chapter-badge chapter-badge--emerald mono">05 // OPS TERMINAL & CONNECT</span>
+            <div class="chapter-rule chapter-rule--emerald" aria-hidden="true"></div>
+          </div>
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Interactive Console & Direct Reach</h2>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Interactive Ops Terminal -->
+            <article class="bento-card span-7 terminal-card">
+              <div class="card-bar">
+                <span class="mono card-tag">shell // interactive-cli</span>
+                <div class="term-quick">
+                  <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
+                  <button type="button" class="term-chip" data-term-cmd="certs">certs</button>
+                  <button type="button" class="term-chip" data-term-cmd="ls ops">ls ops</button>
+                  <button type="button" class="term-chip" data-term-cmd="help">help</button>
+                </div>
+              </div>
+
+              <div class="term-output mono" id="term-output" aria-live="polite"></div>
+
+              <form class="term-form" id="term-form">
+                <label for="term-input" class="mono accent-emerald term-prompt">$</label>
+                <input
+                  type="text"
+                  id="term-input"
+                  class="term-input mono"
+                  placeholder="Type a command (e.g. focus ops, ls video, open nuwaraeliya)..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-sm btn-secondary">Run</button>
+              </form>
+            </article>
+
+            <!-- Contact Card -->
+            <article id="contact" class="bento-card span-5 contact-card-vertical">
+              <div class="card-bar">
+                <span class="mono card-tag">connect // channels</span>
+                <span class="mono accent-emerald">READY</span>
+              </div>
+
+              <div>
+                <h3 class="project-title">Let’s Discuss IT Ops, Dev, or Media</h3>
+                <p class="project-summary">
+                  Open to graduate IT Operations, Enterprise Platform Support, Software Engineering, and Video/Motion collaborations.
+                </p>
+              </div>
+
+              <div class="contact-actions-stack">
+                <a href="mailto:matheeshadanindu@gmail.com" class="btn btn-primary">
+                  matheeshadanindu@gmail.com
+                </a>
+                <div class="contact-pair">
+                  <button type="button" id="footer-copy-email" class="btn btn-secondary">
+                    Copy Email
+                  </button>
+                  <button type="button" id="copy-ops-link" class="btn btn-secondary">
+                    Copy ?focus=ops
+                  </button>
+                </div>
+                <div class="contact-links-row">
+                  <a
+                    href="https://github.com/MatheeshaDanindu"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm"
+                  >
+                    GitHub ↗
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/matheesha-herath"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm"
+                  >
+                    LinkedIn ↗
+                  </a>
+                  <a
+                    href="https://www.salesforce.com/trailblazer/matheeshaherath"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm"
+                  >
+                    Trailblazer ↗
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@matheeshadanindu8473"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm"
+                  >
+                    YouTube ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
     </main>

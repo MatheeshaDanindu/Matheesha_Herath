@@ -53,22 +53,31 @@ export function createArchitectureDiagram(architecture) {
   return wrap;
 }
 
+let radarAnimId = null;
+
 /**
- * Draw a crisp high-DPI 5-axis domain coverage radar directly from real project counts.
+ * Draw a crisp high-DPI 5-axis domain coverage radar directly from real project counts,
+ * with a smooth ease-out radial expansion animation.
  */
-export function drawDomainRadar(canvas, lens = "balanced") {
+export function drawDomainRadar(canvas, lens = "balanced", animate = true) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+
+  if (radarAnimId) {
+    cancelAnimationFrame(radarAnimId);
+    radarAnimId = null;
+  }
+
+  const reducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const shouldAnimate = animate && !reducedMotion;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const cssW = canvas.clientWidth || 320;
   const cssH = 220;
   canvas.width = cssW * dpr;
   canvas.height = cssH * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  ctx.clearRect(0, 0, cssW, cssH);
 
   const axes = [
     { key: "web-systems", label: "Web & API" },
@@ -87,45 +96,6 @@ export function drawDomainRadar(canvas, lens = "balanced") {
   const angleStep = (Math.PI * 2) / axes.length;
   const startAngle = -Math.PI / 2;
 
-  // Concentric rings
-  for (let ring = 1; ring <= 3; ring++) {
-    const r = (radius * ring) / 3;
-    ctx.beginPath();
-    axes.forEach((_, i) => {
-      const ang = startAngle + i * angleStep;
-      const x = cx + Math.cos(ang) * r;
-      const y = cy + Math.sin(ang) * r;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.closePath();
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  // Axis spokes + labels
-  ctx.font = '500 10.5px "JetBrains Mono", Consolas, monospace';
-  ctx.textBaseline = "middle";
-  axes.forEach((axis, i) => {
-    const ang = startAngle + i * angleStep;
-    const x = cx + Math.cos(ang) * radius;
-    const y = cy + Math.sin(ang) * radius;
-
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(x, y);
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-    ctx.stroke();
-
-    const lx = cx + Math.cos(ang) * (radius + 24);
-    const ly = cy + Math.sin(ang) * (radius + 18);
-    ctx.textAlign = Math.cos(ang) > 0.2 ? "left" : Math.cos(ang) < -0.2 ? "right" : "center";
-    ctx.fillStyle = "#94a3b8";
-    ctx.fillText(`${axis.label} (${counts[i]})`, lx, ly);
-  });
-
-  // Coverage polygon
   const accentStroke =
     lens === "ops" ? "#10b981" : lens === "swe" ? "#38bdf8" : "#38bdf8";
   const accentFill =
@@ -135,36 +105,95 @@ export function drawDomainRadar(canvas, lens = "balanced") {
       ? "rgba(56, 189, 248, 0.22)"
       : "rgba(56, 189, 248, 0.18)";
 
-  ctx.beginPath();
-  axes.forEach((_, i) => {
-    const norm = Math.max(counts[i] / maxVal, 0.25);
-    const r = radius * norm;
-    const ang = startAngle + i * angleStep;
-    const x = cx + Math.cos(ang) * r;
-    const y = cy + Math.sin(ang) * r;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.closePath();
-  ctx.fillStyle = accentFill;
-  ctx.fill();
-  ctx.strokeStyle = accentStroke;
-  ctx.lineWidth = 1.8;
-  ctx.stroke();
+  function renderFrame(progress) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
 
-  // Vertices
-  axes.forEach((_, i) => {
-    const norm = Math.max(counts[i] / maxVal, 0.25);
-    const r = radius * norm;
-    const ang = startAngle + i * angleStep;
-    const x = cx + Math.cos(ang) * r;
-    const y = cy + Math.sin(ang) * r;
+    for (let ring = 1; ring <= 3; ring++) {
+      const r = (radius * ring) / 3;
+      ctx.beginPath();
+      axes.forEach((_, i) => {
+        const ang = startAngle + i * angleStep;
+        const x = cx + Math.cos(ang) * r;
+        const y = cy + Math.sin(ang) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    ctx.font = '500 10.5px "JetBrains Mono", Consolas, monospace';
+    ctx.textBaseline = "middle";
+    axes.forEach((axis, i) => {
+      const ang = startAngle + i * angleStep;
+      const x = cx + Math.cos(ang) * radius;
+      const y = cy + Math.sin(ang) * radius;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.stroke();
+
+      const lx = cx + Math.cos(ang) * (radius + 24);
+      const ly = cy + Math.sin(ang) * (radius + 18);
+      ctx.textAlign = Math.cos(ang) > 0.2 ? "left" : Math.cos(ang) < -0.2 ? "right" : "center";
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(`${axis.label} (${counts[i]})`, lx, ly);
+    });
 
     ctx.beginPath();
-    ctx.arc(x, y, 3.2, 0, Math.PI * 2);
-    ctx.fillStyle = accentStroke;
+    axes.forEach((_, i) => {
+      const norm = Math.max(counts[i] / maxVal, 0.25) * progress;
+      const r = radius * norm;
+      const ang = startAngle + i * angleStep;
+      const x = cx + Math.cos(ang) * r;
+      const y = cy + Math.sin(ang) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = accentFill;
     ctx.fill();
-  });
+    ctx.strokeStyle = accentStroke;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    axes.forEach((_, i) => {
+      const norm = Math.max(counts[i] / maxVal, 0.25) * progress;
+      const r = radius * norm;
+      const ang = startAngle + i * angleStep;
+      const x = cx + Math.cos(ang) * r;
+      const y = cy + Math.sin(ang) * r;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = accentStroke;
+      ctx.fill();
+    });
+  }
+
+  if (!shouldAnimate) {
+    renderFrame(1);
+    return;
+  }
+
+  const start = performance.now();
+  const duration = 560;
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    renderFrame(eased);
+    if (t < 1) {
+      radarAnimId = requestAnimationFrame(tick);
+    } else {
+      radarAnimId = null;
+    }
+  }
+  radarAnimId = requestAnimationFrame(tick);
 }
 
 /**
