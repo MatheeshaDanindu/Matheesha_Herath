@@ -9,10 +9,17 @@ import {
   EDUCATION,
   ACHIEVEMENTS,
 } from "../data/portfolio.js";
+import {
+  createArchitectureDiagram,
+  drawDomainRadar,
+  initOpsTerminal,
+} from "./visuals.js";
 
 const state = {
   lens: "balanced",
   filter: "all",
+  search: "",
+  skillFilter: null,
   cmdIndex: 0,
 };
 
@@ -68,7 +75,28 @@ function setLens(nextLens, updateUrl = true) {
 
   renderLensUI();
   renderSkills();
+  renderFlagship();
   renderProjects();
+  drawDomainRadar(document.getElementById("domain-radar"), state.lens);
+}
+
+function setCategoryFilter(filter) {
+  state.filter = filter;
+  document
+    .querySelectorAll(".filter-btn")
+    .forEach((b) => b.classList.toggle("is-active", b.dataset.filter === filter));
+  renderProjects();
+}
+
+function toggleSkillFilter(skillQuery) {
+  state.skillFilter = state.skillFilter === skillQuery ? null : skillQuery;
+  renderSkills();
+  renderProjects();
+
+  if (state.skillFilter) {
+    showToast(`Filtered projects by "${state.skillFilter}"`);
+    document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+  }
 }
 
 function renderLensUI() {
@@ -122,13 +150,26 @@ function renderSkills() {
       el(
         "span",
         `mono ${highlightOps ? "accent-emerald" : "muted"}`,
-        highlightOps ? "OPS PRIORITY" : `${mod.items.length} ITEMS`
+        highlightOps ? "OPS PRIORITY" : `${mod.items.length} SKILLS`
       )
     );
 
     const title = el("h3", "skill-title", mod.title);
     const chips = el("div", "chip-grid");
-    chips.append(...mod.items.map((item) => el("span", "chip", item)));
+    chips.append(
+      ...mod.items.map((item) => {
+        const isSelected = state.skillFilter === item.query;
+        const btn = el(
+          "button",
+          `chip chip--interactive${isSelected ? " chip--selected" : ""}`,
+          item.label
+        );
+        btn.type = "button";
+        btn.title = `Filter projects using ${item.label}`;
+        btn.addEventListener("click", () => toggleSkillFilter(item.query));
+        return btn;
+      })
+    );
 
     card.append(bar, title, chips);
     return card;
@@ -137,11 +178,111 @@ function renderSkills() {
   grid.replaceChildren(...cards);
 }
 
+function renderFlagship() {
+  const grid = document.getElementById("flagship-grid");
+  const featured = PROJECTS.filter((p) => p.featured);
+
+  if (state.lens === "ops") {
+    featured.sort((a, b) => a.opsPriority - b.opsPriority);
+  } else if (state.lens === "swe") {
+    featured.sort((a, b) => a.swePriority - b.swePriority);
+  } else {
+    featured.sort((a, b) => Number(a.index) - Number(b.index));
+  }
+
+  const cards = featured.map((proj) => {
+    const card = el("article", "bento-card flagship-card");
+
+    const topWrap = el("div");
+    const bar = el("div", "card-bar");
+    bar.append(
+      el("span", "mono card-tag", `BLUEPRINT // ${proj.index}`),
+      el("span", "mono accent-cyan", proj.year)
+    );
+
+    const title = el("h3", "project-title", proj.title);
+    const summary = el("p", "project-summary", proj.summary);
+
+    topWrap.append(bar, title, summary);
+
+    const diagram = createArchitectureDiagram(proj.architecture);
+    if (diagram) topWrap.append(diagram);
+
+    const calloutText =
+      state.lens === "ops"
+        ? proj.opsNote
+        : state.lens === "swe"
+        ? proj.sweNote
+        : proj.opsNote || proj.sweNote;
+
+    if (calloutText) {
+      const callout = el("div", "lens-callout");
+      callout.style.marginTop = "12px";
+      const label = el(
+        "strong",
+        "",
+        state.lens === "ops"
+          ? "OPS & RELIABILITY LENS"
+          : state.lens === "swe"
+          ? "SOFTWARE ARCHITECTURE LENS"
+          : "SYSTEM DESIGN NOTE"
+      );
+      callout.append(label, document.createTextNode(calloutText));
+      topWrap.append(callout);
+    }
+
+    const footer = el("div", "project-footer");
+    const actions = el("div", "project-actions");
+    const inspectBtn = el("button", "btn btn-sm btn-primary", "Open Full Spec");
+    inspectBtn.type = "button";
+    inspectBtn.addEventListener("click", () => openSpecModal(proj));
+    actions.append(inspectBtn);
+
+    if (proj.repo) {
+      const link = el("a", "project-link", "GitHub Repo ↗");
+      link.href = proj.repo;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      actions.append(link);
+    }
+    footer.append(actions);
+
+    card.append(topWrap, footer);
+    return card;
+  });
+
+  grid.replaceChildren(...cards);
+}
+
+function projectMatchesQuery(proj, query) {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  const haystack = [
+    proj.title,
+    proj.summary,
+    proj.categoryLabel,
+    proj.roleType,
+    ...(proj.stack || []),
+    ...(proj.highlights || []),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(q);
+}
+
 function getSortedFilteredProjects() {
-  const filtered =
-    state.filter === "all"
-      ? [...PROJECTS]
-      : PROJECTS.filter((p) => p.category === state.filter);
+  const filtered = PROJECTS.filter((p) => {
+    const matchesCat =
+      state.filter === "all"
+        ? true
+        : state.filter === "tech-only"
+        ? p.category !== "video-motion"
+        : p.category === state.filter;
+
+    const matchesSearch = projectMatchesQuery(p, state.search);
+    const matchesSkill = projectMatchesQuery(p, state.skillFilter);
+    return matchesCat && matchesSearch && matchesSkill;
+  });
 
   if (state.lens === "ops") {
     filtered.sort((a, b) => a.opsPriority - b.opsPriority);
@@ -155,11 +296,48 @@ function getSortedFilteredProjects() {
 
 function renderProjects() {
   const grid = document.getElementById("projects-grid");
-  document.getElementById("count-all").textContent = String(PROJECTS.length);
+  const techCount = PROJECTS.filter((p) => p.category !== "video-motion").length;
   const videoCount = PROJECTS.filter((p) => p.category === "video-motion").length;
+
+  document.getElementById("count-all").textContent = String(PROJECTS.length);
+  document.getElementById("count-tech").textContent = String(techCount);
   document.getElementById("count-video").textContent = String(videoCount);
 
+  const skillPill = document.getElementById("active-skill-pill");
+  if (state.skillFilter) {
+    skillPill.hidden = false;
+    document.getElementById("active-skill-name").textContent = state.skillFilter;
+  } else {
+    skillPill.hidden = true;
+  }
+
   const items = getSortedFilteredProjects();
+
+  if (items.length === 0) {
+    const empty = el("div", "bento-card empty-state");
+    empty.append(
+      el("h3", "project-title", "No matching projects found"),
+      el(
+        "p",
+        "project-summary",
+        "Try clearing the search query or skill filter to view all projects."
+      )
+    );
+    const resetBtn = el("button", "btn btn-sm btn-secondary", "Reset Filters");
+    resetBtn.type = "button";
+    resetBtn.style.alignSelf = "center";
+    resetBtn.addEventListener("click", () => {
+      state.search = "";
+      state.skillFilter = null;
+      document.getElementById("project-search").value = "";
+      setCategoryFilter("all");
+      renderSkills();
+    });
+    empty.append(resetBtn);
+    grid.replaceChildren(empty);
+    return;
+  }
+
   const cards = items.map((proj) => {
     const card = el("article", "bento-card project-card");
 
@@ -252,6 +430,12 @@ function renderCredentials() {
     const list = el("ul", "bullet-list");
     list.append(...exp.bullets.map((b) => el("li", "", b)));
     wrap.append(header, list);
+
+    const diagram = createArchitectureDiagram(exp.architecture);
+    if (diagram) {
+      diagram.style.marginTop = "14px";
+      wrap.append(diagram);
+    }
     return wrap;
   });
   expContainer.replaceChildren(...expNodes);
@@ -267,7 +451,9 @@ function renderCredentials() {
   certList.append(
     ...CERTIFICATIONS.map((c) => {
       const li = el("li", "cert-item");
-      li.append(el("span", "cert-name", c.name), el("span", "cert-year", c.year));
+      const top = el("div", "cert-top");
+      top.append(el("span", "cert-name", c.name), el("span", "cert-year", c.year));
+      li.append(top, el("div", "cert-focus", c.focus));
       return li;
     })
   );
@@ -304,7 +490,6 @@ function openSpecModal(proj) {
   title.textContent = proj.title;
 
   const summary = el("p", "project-summary", proj.summary);
-
   const nodes = [title, summary];
 
   if (proj.youtubeId) {
@@ -321,6 +506,34 @@ function openSpecModal(proj) {
     iframe.allowFullscreen = true;
     embedWrap.append(iframe);
     nodes.push(embedWrap);
+  }
+
+  const diagram = createArchitectureDiagram(proj.architecture);
+  if (diagram) {
+    diagram.style.marginBottom = "16px";
+    nodes.push(diagram);
+  }
+
+  if (proj.opsNote || proj.sweNote) {
+    const lensBox = el("div", "lens-callout");
+    lensBox.style.marginBottom = "16px";
+    const text =
+      state.lens === "ops" && proj.opsNote
+        ? proj.opsNote
+        : state.lens === "swe" && proj.sweNote
+        ? proj.sweNote
+        : proj.opsNote || proj.sweNote;
+    const label = el(
+      "strong",
+      "",
+      state.lens === "ops"
+        ? "IT OPERATIONS PERSPECTIVE"
+        : state.lens === "swe"
+        ? "SOFTWARE ENGINEERING PERSPECTIVE"
+        : "SYSTEM & ENGINEERING NOTE"
+    );
+    lensBox.append(label, document.createTextNode(text));
+    nodes.push(lensBox);
   }
 
   const sectionLabel = el(
@@ -400,19 +613,45 @@ function buildCommands() {
       run: () => document.getElementById("overview").scrollIntoView({ behavior: "smooth" }),
     },
     {
-      label: "Jump to Capability Matrix",
+      label: "Jump to Interactive Capability Matrix",
       group: "NAV",
       run: () => document.getElementById("skills").scrollIntoView({ behavior: "smooth" }),
     },
     {
-      label: "Jump to Selected Projects",
+      label: "Jump to Flagship Blueprints",
+      group: "NAV",
+      run: () => document.getElementById("flagship").scrollIntoView({ behavior: "smooth" }),
+    },
+    {
+      label: "Jump to Projects & Video Showcase",
       group: "NAV",
       run: () => document.getElementById("projects").scrollIntoView({ behavior: "smooth" }),
     },
     {
-      label: "Jump to Experience & Certifications",
+      label: "Jump to Credentials",
       group: "NAV",
       run: () => document.getElementById("credentials").scrollIntoView({ behavior: "smooth" }),
+    },
+    {
+      label: "Jump to Interactive Ops Console",
+      group: "NAV",
+      run: () => document.getElementById("console").scrollIntoView({ behavior: "smooth" }),
+    },
+    {
+      label: "Filter Projects: Tech & Ops Only (10)",
+      group: "FILTER",
+      run: () => {
+        setCategoryFilter("tech-only");
+        document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+      },
+    },
+    {
+      label: "Filter Projects: Video & Motion (7)",
+      group: "FILTER",
+      run: () => {
+        setCategoryFilter("video-motion");
+        document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+      },
     },
     {
       label: `Copy Email (${PROFILE.email})`,
@@ -428,18 +667,6 @@ function buildCommands() {
       label: "Open LinkedIn Profile",
       group: "LINK",
       run: () => window.open(PROFILE.links.linkedin, "_blank", "noopener,noreferrer"),
-    },
-    {
-      label: "Filter Projects: Video & Motion",
-      group: "FILTER",
-      run: () => {
-        state.filter = "video-motion";
-        document
-          .querySelectorAll(".filter-btn")
-          .forEach((b) => b.classList.toggle("is-active", b.dataset.filter === "video-motion"));
-        renderProjects();
-        document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
-      },
     },
     {
       label: "Open Salesforce Trailblazer",
@@ -516,6 +743,63 @@ function closeCmdModal() {
   modal.setAttribute("aria-hidden", "true");
 }
 
+function initEffects() {
+  // Subtle spotlight cursor tracking on Bento cards
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest(".bento-card");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
+
+  // Scroll progress bar + active nav link
+  const progressBar = document.getElementById("scroll-progress");
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const navLinks = [...document.querySelectorAll(".nav-links a[data-nav]")];
+
+  const onScroll = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min((window.scrollY / maxScroll) * 100, 100) : 0;
+    progressBar.style.width = `${pct}%`;
+
+    const offset = window.scrollY + 140;
+    let activeId = sections[0]?.id;
+    for (const sec of sections) {
+      if (sec.offsetTop <= offset) activeId = sec.id;
+    }
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-active", a.dataset.nav === activeId);
+    });
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Reveal observer
+  const revealTargets = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealTargets.forEach((t) => observer.observe(t));
+  } else {
+    revealTargets.forEach((t) => t.classList.add("is-visible"));
+  }
+
+  window.addEventListener("resize", () => {
+    drawDomainRadar(document.getElementById("domain-radar"), state.lens);
+  });
+}
+
 function bindEvents() {
   document.querySelectorAll(".lens-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -525,13 +809,18 @@ function bindEvents() {
   });
 
   document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.filter = btn.dataset.filter;
-      document
-        .querySelectorAll(".filter-btn")
-        .forEach((b) => b.classList.toggle("is-active", b === btn));
-      renderProjects();
-    });
+    btn.addEventListener("click", () => setCategoryFilter(btn.dataset.filter));
+  });
+
+  document.getElementById("project-search").addEventListener("input", (e) => {
+    state.search = e.target.value;
+    renderProjects();
+  });
+
+  document.getElementById("clear-skill-filter").addEventListener("click", () => {
+    state.skillFilter = null;
+    renderSkills();
+    renderProjects();
   });
 
   document.getElementById("copy-email-btn").addEventListener("click", () => {
@@ -544,6 +833,12 @@ function bindEvents() {
 
   document.getElementById("copy-lens-url-btn").addEventListener("click", () => {
     copyText(window.location.href, "Copied shareable portfolio link");
+  });
+
+  document.getElementById("copy-ops-link").addEventListener("click", () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("focus", "ops");
+    copyText(url.toString(), "Copied IT Ops (?focus=ops) link");
   });
 
   document.getElementById("spec-modal-close").addEventListener("click", closeSpecModal);
@@ -599,9 +894,17 @@ function init() {
   renderTelemetry();
   renderLensUI();
   renderSkills();
+  renderFlagship();
   renderProjects();
   renderCredentials();
+  drawDomainRadar(document.getElementById("domain-radar"), state.lens);
+  initOpsTerminal({
+    onFocusChange: (lens) => setLens(lens),
+    onFilterChange: (filter) => setCategoryFilter(filter),
+    onInspect: (proj) => openSpecModal(proj),
+  });
   bindEvents();
+  initEffects();
 }
 
 init();

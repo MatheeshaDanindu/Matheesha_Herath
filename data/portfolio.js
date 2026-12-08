@@ -20,9 +20,9 @@ export const PROFILE = {
       shortLabel: "Balanced",
       headline: "IT Undergraduate · Systems, Enterprise Platforms & Software Builder",
       summary:
-        "Final-year BSc (Hons) IT student at the University of Kelaniya and former Software Engineer Intern at CodeTerriers. Experienced across Salesforce enterprise modules, full-stack web & SQL systems, Python pipelines, and collaborative Git workflows.",
+        "Final-year BSc (Hons) IT undergraduate at the University of Kelaniya and former Software Engineer Intern at CodeTerriers. Experienced across Salesforce enterprise modules, full-stack SQL systems, Python ML pipelines, XR/mobile apps, and creative video production.",
       statusText: "Open to IT Ops & Software Roles",
-      highlightSkills: ["Salesforce", "PostgreSQL", "Node.js", "React", "Python", "Git"],
+      highlightSkills: ["Salesforce", "PostgreSQL", "Node.js", "React", "Python", "Premiere Pro"],
     },
     ops: {
       id: "ops",
@@ -30,7 +30,7 @@ export const PROFILE = {
       shortLabel: "IT Ops & Platforms",
       headline: "IT Undergraduate · Enterprise Platform Ops, Databases & Reliability",
       summary:
-        "Final-year IT undergraduate with hands-on Salesforce platform configuration (Experience Cloud, Flow Builder, HRMS modules), relational database administration (PostgreSQL, MySQL), REST API workflows, and shell/MPI experiment scripting.",
+        "Final-year IT undergraduate with hands-on Salesforce platform configuration (Experience Cloud, Flow Builder, HRMS modules), relational database management (PostgreSQL, MySQL), REST API validation workflows, and shell/MPI experiment automation.",
       statusText: "Targeting IT Ops / Platform Support",
       highlightSkills: ["Experience Cloud", "Flow Builder", "PostgreSQL", "MySQL", "Shell Scripts", "Git PRs"],
     },
@@ -40,7 +40,7 @@ export const PROFILE = {
       shortLabel: "Software Dev",
       headline: "IT Undergraduate · Full-Stack, Mobile, Python & Interactive XR Developer",
       summary:
-        "Final-year IT undergraduate and former Software Engineer Intern building production-style web apps (React, Node.js, PostgreSQL), mobile apps (Android, Flutter), geospatial deep learning pipelines (PyTorch), and WebXR/Unity experiences.",
+        "Final-year IT undergraduate and former Software Engineer Intern building multi-role web apps (React, Node.js, PostgreSQL), mobile apps (Android, Flutter), geospatial deep learning pipelines (PyTorch), and WebXR/Unity applications.",
       statusText: "Targeting Junior Software / Dev Roles",
       highlightSkills: ["React", "Node.js", "Java / Android", "PyTorch", "Unity / C#", "Apex / LWC"],
     },
@@ -61,14 +61,13 @@ export const SKILL_MODULES = [
     title: "Platforms, Ops & Tooling",
     opsRelevant: true,
     items: [
-      "Salesforce Apex & LWC",
-      "Experience Cloud",
-      "Flow Builder",
-      "Agentforce",
-      "Salesforce DX",
-      "Shell Scripts & MPI",
-      "Git & PR Workflows",
-      "KPI Dashboards",
+      { label: "Salesforce Apex & LWC", query: "Salesforce" },
+      { label: "Experience Cloud", query: "Salesforce" },
+      { label: "Flow Builder", query: "Salesforce" },
+      { label: "Agentforce", query: "Salesforce" },
+      { label: "Shell Scripts & MPI", query: "MPI" },
+      { label: "Git & PR Workflows", query: "Git" },
+      { label: "KPI Dashboards", query: "Chart.js" },
     ],
   },
   {
@@ -76,14 +75,14 @@ export const SKILL_MODULES = [
     title: "Backend, APIs & Databases",
     opsRelevant: true,
     items: [
-      "Node.js & Express",
-      "REST APIs",
-      "PostgreSQL",
-      "MySQL",
-      "Firebase Realtime DB",
-      "PHP",
-      "Flask",
-      "Stripe & Email Workflows",
+      { label: "Node.js & Express", query: "Node.js" },
+      { label: "REST APIs", query: "Express" },
+      { label: "PostgreSQL", query: "PostgreSQL" },
+      { label: "MySQL", query: "MySQL" },
+      { label: "Firebase Realtime DB", query: "Firebase" },
+      { label: "PHP", query: "PHP" },
+      { label: "Flask", query: "Flask" },
+      { label: "Stripe & Email Workflows", query: "Stripe" },
     ],
   },
   {
@@ -91,27 +90,27 @@ export const SKILL_MODULES = [
     title: "Frontend, Mobile & XR",
     opsRelevant: false,
     items: [
-      "JavaScript & React",
-      "Java (Android / Swing)",
-      "Dart & Flutter",
-      "HTML5, CSS3 & Bootstrap",
-      "Three.js & WebXR",
-      "A-Frame & AR.js",
-      "Unity & C#",
+      { label: "JavaScript & React", query: "React" },
+      { label: "Java (Android / Swing)", query: "Java" },
+      { label: "Dart & Flutter", query: "Flutter" },
+      { label: "Bootstrap & CSS", query: "Bootstrap" },
+      { label: "Three.js & WebXR", query: "WebXR" },
+      { label: "A-Frame & AR.js", query: "A-Frame" },
+      { label: "Unity & C#", query: "Unity" },
     ],
   },
   {
     code: "MOD-04",
-    title: "Data, ML & Media",
+    title: "Data, ML & Creative Media",
     opsRelevant: false,
     items: [
-      "Python",
-      "PyTorch",
-      "NumPy & pandas",
-      "scikit-learn",
-      "GeoPandas & Rasterio",
-      "Matplotlib",
-      "Premiere Pro & After Effects",
+      { label: "Python", query: "Python" },
+      { label: "PyTorch", query: "PyTorch" },
+      { label: "GeoPandas & Rasterio", query: "GeoPandas" },
+      { label: "scikit-learn", query: "scikit-learn" },
+      { label: "Premiere Pro", query: "Premiere Pro" },
+      { label: "After Effects", query: "After Effects" },
+      { label: "YouTube Production", query: "YouTube" },
     ],
   },
 ];
@@ -120,6 +119,7 @@ export const PROJECTS = [
   {
     id: "nuwaraeliya-cabs",
     index: "01",
+    featured: true,
     title: "Nuwaraeliya Cabs",
     year: "2025",
     category: "web-systems",
@@ -130,16 +130,30 @@ export const PROJECTS = [
     repo: "https://github.com/MatheeshaDanindu/nuwaraeliya-cabs",
     summary:
       "Multi-role cab booking platform covering customer, driver, and administrator workflows backed by PostgreSQL.",
+    opsNote:
+      "Enforces overlapping-booking & vehicle availability guards at the API/DB boundary, with role-separated workflows and automated payment/email notifications.",
+    sweNote:
+      "React Context state management paired with Express REST endpoints, FullCalendar scheduling, Stripe checkout, and Chart.js reporting.",
     highlights: [
-      "Built React frontend and Express REST API for vehicle browsing, bookings, and role-specific dashboards.",
+      "Built React frontend and Express REST API for vehicle browsing, bookings, and customer/driver/admin dashboards.",
       "Implemented overlapping-booking validation and vehicle availability checks to protect data integrity.",
       "Integrated Stripe advance payments, email notifications, FullCalendar scheduling, and Chart.js reporting.",
     ],
+    architecture: {
+      caption: "Multi-role request & transaction lifecycle",
+      nodes: [
+        { label: "Client UI", sub: "React + Context" },
+        { label: "REST API", sub: "Node + Express" },
+        { label: "Conflict Guard", sub: "Overlap & Status" },
+        { label: "Data + Pay", sub: "PostgreSQL + Stripe" },
+      ],
+    },
     stack: ["React", "Node.js", "Express", "PostgreSQL", "Stripe", "FullCalendar", "Chart.js"],
   },
   {
     id: "erp-system",
     index: "02",
+    featured: true,
     title: "C Square ERP",
     year: "2025",
     category: "enterprise-ops",
@@ -150,16 +164,30 @@ export const PROJECTS = [
     repo: "https://github.com/MatheeshaDanindu/erp_system",
     summary:
       "Customer, item, and invoice management ERP with SQL-join reporting and input validation.",
+    opsNote:
+      "Focuses on clean master-data governance (database-backed category/district lookups), input validation, and auditable SQL-join inventory/invoice reports.",
+    sweNote:
+      "Modular PHP + MySQL CRUD workflows with Bootstrap UI and multi-table date-range reporting queries.",
     highlights: [
       "Developed customer and item CRUD workflows backed by database-driven category and district lookups.",
       "Implemented invoice, invoice-item, and inventory reports using SQL joins and date-range filters.",
       "Added form and input validation across operational data entry screens.",
     ],
+    architecture: {
+      caption: "Relational master-data & reporting pipeline",
+      nodes: [
+        { label: "Admin Forms", sub: "Bootstrap + JS" },
+        { label: "Validation", sub: "PHP Handlers" },
+        { label: "Relational DB", sub: "MySQL Master Data" },
+        { label: "SQL Reports", sub: "Joins + Date Filters" },
+      ],
+    },
     stack: ["PHP", "MySQL", "Bootstrap", "JavaScript", "SQL Joins"],
   },
   {
     id: "parallel-susy",
     index: "03",
+    featured: false,
     title: "Parallel Classification (SUSY)",
     year: "2026",
     category: "python-hpc",
@@ -170,16 +198,30 @@ export const PROJECTS = [
     repo: "https://github.com/ChathurK/Parallel-Classification-Using-the-SUSY-Dataset",
     summary:
       "Sequential vs. MPI-parallel k-nearest-neighbour benchmarking pipeline on the SUSY dataset.",
+    opsNote:
+      "Reproducible runner script configuration, process-count scaling, and Git repository hygiene (excluding large datasets from VCS).",
+    sweNote:
+      "Benchmarking C/MPI parallel execution alongside Python preprocessing and classification evaluation.",
     highlights: [
       "Configured experiment process counts and updated the runner scripts for reproducible parallel runs.",
       "Maintained repository hygiene by excluding heavy dataset files from version control and documenting source files.",
       "Supported performance comparison across sequential and distributed MPI execution configurations.",
     ],
+    architecture: {
+      caption: "Distributed MPI experiment runner workflow",
+      nodes: [
+        { label: "Runner Script", sub: "Shell Config" },
+        { label: "Process Grid", sub: "MPI Ranks (C)" },
+        { label: "k-NN Compute", sub: "Sequential vs MPI" },
+        { label: "Benchmarks", sub: "Python Analysis" },
+      ],
+    },
     stack: ["C", "MPI", "Python", "Shell Scripts", "Git"],
   },
   {
     id: "pawsy-inventory",
     index: "04",
+    featured: false,
     title: "PAWSY Inventory System",
     year: "2024",
     category: "enterprise-ops",
@@ -190,16 +232,30 @@ export const PROJECTS = [
     repo: "https://github.com/MatheeshaDanindu/petshop_management",
     summary:
       "Inventory, user account, and stock reporting application built via structured Git branches and PRs.",
+    opsNote:
+      "Reorganized codebase structure, user-account lifecycle workflows, and disciplined Git branch/pull-request governance.",
+    sweNote:
+      "PHP/MySQL stock search, edit workflows, and Bootstrap-styled inventory reporting interfaces.",
     highlights: [
       "Implemented inventory search and editing workflows for pet shop stock and user account records.",
       "Reorganised frontend and backend directory structure for clearer maintainability.",
       "Delivered navigation and user-management updates through Git feature branches and pull requests.",
     ],
+    architecture: {
+      caption: "Structured stock & account workflow",
+      nodes: [
+        { label: "Feature Branch", sub: "Git PR Workflow" },
+        { label: "Web Views", sub: "HTML + Bootstrap" },
+        { label: "Stock Logic", sub: "PHP Controllers" },
+        { label: "Persistence", sub: "MySQL Stock DB" },
+      ],
+    },
     stack: ["PHP", "MySQL", "HTML", "CSS", "Bootstrap", "Git PRs"],
   },
   {
     id: "landslide-mapping",
     index: "05",
+    featured: true,
     title: "Landslide Susceptibility Mapping",
     year: "2026",
     category: "python-hpc",
@@ -210,16 +266,30 @@ export const PROJECTS = [
     repo: "https://github.com/MatheeshaDanindu/Landslide-Forecasting-System",
     summary:
       "Geospatial deep learning pipeline combining Sentinel-2 imagery and terrain derivatives with Flask inference.",
+    opsNote:
+      "Clean separation between training/evaluation artifacts and synthetic checkpoint inference via Flask, with explicit scope documentation.",
+    sweNote:
+      "End-to-end PyTorch U-Net & DeepLabV3+ segmentation pipeline with Focal-Dice loss and spatial cross-validation.",
     highlights: [
       "Built preprocessing for cloud masking, spectral indices, terrain features, rasterisation, and spatial cross-validation.",
       "Implemented U-Net and DeepLabV3+ segmentation models with Focal-Dice loss and precision/recall/F1/IoU/ROC-AUC metrics.",
       "Added a Flask inference demo and documented the boundary between susceptibility mapping and live forecasting.",
     ],
+    architecture: {
+      caption: "Geospatial preprocessing to Flask inference pipeline",
+      nodes: [
+        { label: "Sentinel-2 + DEM", sub: "GeoPandas + Rasterio" },
+        { label: "Spatial CV", sub: "Patch + Masking" },
+        { label: "PyTorch Models", sub: "U-Net / DeepLabV3+" },
+        { label: "Flask Demo", sub: "Checkpoint Eval" },
+      ],
+    },
     stack: ["Python", "PyTorch", "GeoPandas", "Rasterio", "scikit-learn", "Flask"],
   },
   {
     id: "arcane-chemistry",
     index: "06",
+    featured: false,
     title: "Arcane Chemistry (WebXR)",
     year: "2026",
     category: "mobile-xr",
@@ -230,16 +300,30 @@ export const PROJECTS = [
     repo: "https://github.com/MatheeshaDanindu/arcane-chemistry",
     summary:
       "Marker-based and markerless browser AR alchemy experience using Three.js, WebXR hit testing, and A-Frame.",
+    opsNote:
+      "Zero-install browser runtime supporting both marker-based AR.js and WebXR hit-test fallback environments.",
+    sweNote:
+      "3D scene graph, raycasting ingredient selection, reaction state machine, particle effects, and HTML/3D overlay sync.",
     highlights: [
       "Implemented marker-based 3D spellbook with tap-to-open interaction and touch page-turning gestures.",
       "Built markerless object placement via Three.js and WebXR hit testing with raycasting ingredient selection.",
       "Created potion-brewing state machine with ingredient validation, reaction history, particles, and audio feedback.",
     ],
+    architecture: {
+      caption: "Browser AR input & 3D reaction loop",
+      nodes: [
+        { label: "AR Session", sub: "WebXR / AR.js" },
+        { label: "Hit Testing", sub: "Three.js Raycast" },
+        { label: "State Engine", sub: "Recipe Validation" },
+        { label: "3D + HUD", sub: "glTF + Particles" },
+      ],
+    },
     stack: ["JavaScript", "Three.js", "WebXR", "A-Frame", "AR.js", "glTF"],
   },
   {
     id: "vr-crime-scene",
     index: "07",
+    featured: false,
     title: "Crime Scene Investigation VR",
     year: "2026",
     category: "mobile-xr",
@@ -250,16 +334,30 @@ export const PROJECTS = [
     repo: "https://github.com/MishelLiyanage/VR_App",
     summary:
       "Unity Universal Render Pipeline VR environment with reusable prefabs, lighting, physics joints, and spatial audio.",
+    opsNote:
+      "Modular prefab packaging and Git pull-request scene integration across multi-author Unity assets.",
+    sweNote:
+      "C# MonoBehaviour coroutines for lighting effects, HingeJoint physics triggers, and AudioSource playback.",
     highlights: [
       "Packaged investigation environment (briefing board, evidence table, shelving, cabinet) as a reusable prefab.",
       "Wrote C# MonoBehaviour scripts for coroutine light flickering and HingeJoint-triggered door audio.",
       "Configured lighting, materials, ambient audio, and collisions via merged team pull requests.",
     ],
+    architecture: {
+      caption: "Modular Unity URP prefab & interaction architecture",
+      nodes: [
+        { label: "VR Prefab", sub: "URP Scene Assets" },
+        { label: "Physics Rig", sub: "Colliders + Joints" },
+        { label: "C# Scripts", sub: "Coroutines + State" },
+        { label: "Sensory FX", sub: "Lighting + Audio" },
+      ],
+    },
     stack: ["Unity", "C#", "URP", "Prefabs", "Physics Joints", "AudioSource"],
   },
   {
     id: "tummy-yummy",
     index: "08",
+    featured: false,
     title: "TummyYummy Android",
     year: "2024",
     category: "mobile-xr",
@@ -270,16 +368,30 @@ export const PROJECTS = [
     repo: "https://github.com/samodawijesooriya/TummyYummy",
     summary:
       "Firebase-backed Android recipe application with review workflows and native system share intents.",
+    opsNote:
+      "Asynchronous Firebase Realtime Database reads paired with team Git commits and merged feature PRs.",
+    sweNote:
+      "Java models, custom RecyclerView/List adapters, dialog XML layouts, and Android ACTION_SEND system chooser.",
     highlights: [
       "Implemented recipe sharing via Android ACTION_SEND Intents using live recipe details loaded from Firebase.",
       "Built review Java models, adapters, and dialog/item layouts alongside recipe view, edit, and delete updates.",
       "Collaborated via Git commits and merged feature pull requests within a multi-screen team app.",
     ],
+    architecture: {
+      caption: "Android UI & Firebase asynchronous data flow",
+      nodes: [
+        { label: "Activities", sub: "XML + Adapters" },
+        { label: "Firebase Sync", sub: "Realtime DB" },
+        { label: "CRUD + Reviews", sub: "Java Models" },
+        { label: "System Share", sub: "ACTION_SEND Intent" },
+      ],
+    },
     stack: ["Java", "Android Studio", "XML", "Firebase Realtime DB", "Intents"],
   },
   {
     id: "flutter-calculator",
     index: "09",
+    featured: false,
     title: "Flutter Calculator",
     year: "2024",
     category: "mobile-xr",
@@ -290,15 +402,29 @@ export const PROJECTS = [
     repo: "https://github.com/MatheeshaDanindu/calculator_flutter",
     summary:
       "Cross-platform Flutter calculator supporting expression evaluation, scientific operations, and error handling.",
+    opsNote:
+      "Defensive input validation and clear error states for invalid mathematical expressions.",
+    sweNote:
+      "Dart StatefulWidget state updates with Material widgets and expression parser evaluation.",
     highlights: [
       "Designed responsive Material interface with StatefulWidget expression entry and result display.",
       "Supported factorial, square root, percentage, and decimal input with graceful invalid-operation feedback.",
     ],
+    architecture: {
+      caption: "Stateful expression evaluation flow",
+      nodes: [
+        { label: "Keypad UI", sub: "Material Widgets" },
+        { label: "State Buffer", sub: "StatefulWidget" },
+        { label: "Parser", sub: "expressions pkg" },
+        { label: "Safe Output", sub: "Error Guard" },
+      ],
+    },
     stack: ["Dart", "Flutter", "Material Widgets", "expressions"],
   },
   {
     id: "cake-fantasy",
     index: "10",
+    featured: false,
     title: "Cake Fantasy Desktop POS",
     year: "2024",
     category: "enterprise-ops",
@@ -309,15 +435,29 @@ export const PROJECTS = [
     repo: null,
     summary:
       "Desktop inventory, billing, customer, and supplier management application built in Java Swing and MySQL.",
+    opsNote:
+      "End-to-end shop operations covering inventory stock, supplier records, billing, and PDF invoice generation.",
+    sweNote:
+      "Java Swing GUI forms integrated with MySQL persistence and iText PDF document generation.",
     highlights: [
       "Collaborated in a 7-member team covering inventory tracking, billing, customers, and supplier workflows.",
       "Contributed Swing graphical interfaces and automated PDF invoice generation using iText with MySQL persistence.",
     ],
+    architecture: {
+      caption: "Desktop POS & PDF invoice generation pipeline",
+      nodes: [
+        { label: "Desktop UI", sub: "Java Swing" },
+        { label: "POS Logic", sub: "Billing + Stock" },
+        { label: "Relational DB", sub: "MySQL" },
+        { label: "Document Out", sub: "iText PDF" },
+      ],
+    },
     stack: ["Java", "Swing", "MySQL", "iText PDF"],
   },
   {
     id: "video-derana-ad",
     index: "11",
+    featured: false,
     title: "Derana Ad",
     year: "YouTube",
     category: "video-motion",
@@ -331,17 +471,26 @@ export const PROJECTS = [
     youtubeId: "MCpfzlrLGUA",
     isShort: false,
     thumbnail: "https://i.ytimg.com/vi/MCpfzlrLGUA/hqdefault.jpg",
-    summary:
-      "Commercial-style promotional video edit published on YouTube.",
+    summary: "Commercial-style promotional video edit published on YouTube.",
     highlights: [
       "Edited pacing, transitions, and audio sync for a crisp promotional spot.",
       "Designed motion graphics and title overlays for broadcast-style delivery.",
     ],
+    architecture: {
+      caption: "Post-production editing & motion pipeline",
+      nodes: [
+        { label: "Assembly Cut", sub: "Premiere Pro" },
+        { label: "Motion GFX", sub: "After Effects" },
+        { label: "Mix & Grade", sub: "Audio + Color" },
+        { label: "Master Out", sub: "16:9 YouTube" },
+      ],
+    },
     stack: ["Premiere Pro", "After Effects", "Motion Graphics", "YouTube"],
   },
   {
     id: "video-hackx-intro",
     index: "12",
+    featured: false,
     title: "hackX Intro",
     year: "YouTube",
     category: "video-motion",
@@ -355,17 +504,26 @@ export const PROJECTS = [
     youtubeId: "Uqe5DnyiTYU",
     isShort: false,
     thumbnail: "https://i.ytimg.com/vi/Uqe5DnyiTYU/hqdefault.jpg",
-    summary:
-      "Event intro and motion graphics sequence created for hackX.",
+    summary: "Event intro and motion graphics sequence created for hackX.",
     highlights: [
       "Produced animated intro visuals, kinetic typography, and sound-driven cuts.",
       "Built for event opener playback in 16:9 widescreen format.",
     ],
+    architecture: {
+      caption: "Event motion-graphics production flow",
+      nodes: [
+        { label: "Storyboarding", sub: "Event Theme" },
+        { label: "Keyframes", sub: "After Effects" },
+        { label: "SFX Timing", sub: "Premiere Pro" },
+        { label: "Stage Export", sub: "16:9 Master" },
+      ],
+    },
     stack: ["After Effects", "Premiere Pro", "Motion Design", "YouTube"],
   },
   {
     id: "video-chapters",
     index: "13",
+    featured: false,
     title: "Chapters",
     year: "YouTube",
     category: "video-motion",
@@ -379,17 +537,26 @@ export const PROJECTS = [
     youtubeId: "3pR4T78C5m4",
     isShort: false,
     thumbnail: "https://i.ytimg.com/vi/3pR4T78C5m4/hqdefault.jpg",
-    summary:
-      "Widescreen video edit published under the Chapters showcase on YouTube.",
+    summary: "Widescreen video edit published under the Chapters showcase on YouTube.",
     highlights: [
       "Combined visual storytelling, rhythmic cutting, and post-production grading.",
       "Delivered clean audio balancing and motion title treatments.",
     ],
+    architecture: {
+      caption: "Narrative editing & finishing workflow",
+      nodes: [
+        { label: "Ingest & Log", sub: "Timeline Cut" },
+        { label: "Motion Titles", sub: "After Effects" },
+        { label: "Color & Audio", sub: "Premiere Pro" },
+        { label: "Publish", sub: "16:9 YouTube" },
+      ],
+    },
     stack: ["Premiere Pro", "After Effects", "Color & Audio", "YouTube"],
   },
   {
     id: "video-chapters-1",
     index: "14",
+    featured: false,
     title: "Chapters 1",
     year: "YouTube",
     category: "video-motion",
@@ -403,17 +570,26 @@ export const PROJECTS = [
     youtubeId: "Q64rX8qnymE",
     isShort: false,
     thumbnail: "https://i.ytimg.com/vi/Q64rX8qnymE/hqdefault.jpg",
-    summary:
-      "Companion widescreen video edit in the Chapters series on YouTube.",
+    summary: "Companion widescreen video edit in the Chapters series on YouTube.",
     highlights: [
       "Assembled narrative sequence, transitions, and visual pacing in post-production.",
       "Exported and published in 16:9 format for YouTube playback.",
     ],
+    architecture: {
+      caption: "Post-production finishing pipeline",
+      nodes: [
+        { label: "Selects", sub: "Scene Assembly" },
+        { label: "Transitions", sub: "Premiere Pro" },
+        { label: "Graphics", sub: "After Effects" },
+        { label: "Delivery", sub: "16:9 YouTube" },
+      ],
+    },
     stack: ["Premiere Pro", "After Effects", "Post-Production", "YouTube"],
   },
   {
     id: "video-seminar-short",
     index: "15",
+    featured: false,
     title: "Seminar",
     year: "Shorts",
     category: "video-motion",
@@ -427,17 +603,26 @@ export const PROJECTS = [
     youtubeId: "oLJGz5XKRJs",
     isShort: true,
     thumbnail: "https://i.ytimg.com/vi/oLJGz5XKRJs/hq2.jpg",
-    summary:
-      "Vertical short-form promotional/recap edit formatted for YouTube Shorts.",
+    summary: "Vertical short-form promotional/recap edit formatted for YouTube Shorts.",
     highlights: [
       "Cut fast-paced vertical timeline tailored for mobile-first viewing.",
       "Added motion callouts and tight audio pacing for short-form retention.",
     ],
+    architecture: {
+      caption: "9:16 short-form vertical workflow",
+      nodes: [
+        { label: "Hook Cut", sub: "Fast Pacing" },
+        { label: "Reframe", sub: "9:16 Vertical" },
+        { label: "Callouts", sub: "After Effects" },
+        { label: "Shorts Feed", sub: "YouTube Shorts" },
+      ],
+    },
     stack: ["Premiere Pro", "After Effects", "9:16 Vertical", "YouTube Shorts"],
   },
   {
     id: "video-needs-campus-short",
     index: "16",
+    featured: false,
     title: "Needs Campus",
     year: "Shorts",
     category: "video-motion",
@@ -451,17 +636,26 @@ export const PROJECTS = [
     youtubeId: "d-VpA93AvIQ",
     isShort: true,
     thumbnail: "https://i.ytimg.com/vi/d-VpA93AvIQ/hq2.jpg",
-    summary:
-      "Vertical promotional YouTube Short edited for Needs Campus.",
+    summary: "Vertical promotional YouTube Short edited for Needs Campus.",
     highlights: [
       "Edited mobile-first vertical composition with dynamic transitions and graphics.",
       "Synced visual highlights to music and voice pacing.",
     ],
+    architecture: {
+      caption: "Vertical promotional editing flow",
+      nodes: [
+        { label: "Beat Sync", sub: "Audio Timeline" },
+        { label: "9:16 Frame", sub: "Premiere Pro" },
+        { label: "Motion Text", sub: "After Effects" },
+        { label: "Shorts Out", sub: "YouTube Shorts" },
+      ],
+    },
     stack: ["Premiere Pro", "After Effects", "9:16 Vertical", "YouTube Shorts"],
   },
   {
     id: "video-foliering-dekor-short",
     index: "17",
+    featured: false,
     title: "Foliering & Dekor",
     year: "Shorts",
     category: "video-motion",
@@ -475,12 +669,20 @@ export const PROJECTS = [
     youtubeId: "45GztphtfhA",
     isShort: true,
     thumbnail: "https://i.ytimg.com/vi/45GztphtfhA/hq2.jpg",
-    summary:
-      "Vertical commercial showcase edit for Foliering & Dekor on YouTube Shorts.",
+    summary: "Vertical commercial showcase edit for Foliering & Dekor on YouTube Shorts.",
     highlights: [
       "Crafted snappy vertical product/service showcase with clean transitions.",
       "Optimized framing, motion text, and pacing for 9:16 Shorts feeds.",
     ],
+    architecture: {
+      caption: "Commercial short-form post-production",
+      nodes: [
+        { label: "Product Cuts", sub: "Premiere Pro" },
+        { label: "Kinetic Type", sub: "After Effects" },
+        { label: "Color Polish", sub: "9:16 Frame" },
+        { label: "Shorts Out", sub: "YouTube Shorts" },
+      ],
+    },
     stack: ["Premiere Pro", "After Effects", "9:16 Vertical", "YouTube Shorts"],
   },
 ];
@@ -496,6 +698,15 @@ export const EXPERIENCE = [
       "Configured and customised Salesforce Experience Cloud sites for client-facing portal functionality.",
       "Designed analytics dashboards to report project key performance indicators (KPIs).",
     ],
+    architecture: {
+      caption: "Enterprise Salesforce platform workflow",
+      nodes: [
+        { label: "Client Portal", sub: "Experience Cloud" },
+        { label: "UI Components", sub: "LWC" },
+        { label: "Business Logic", sub: "Apex + Flow" },
+        { label: "Insights", sub: "KPI Dashboards" },
+      ],
+    },
   },
 ];
 
@@ -513,16 +724,19 @@ export const CERTIFICATIONS = [
     name: "Salesforce Certified Platform App Builder",
     year: "2026",
     badge: "APP BUILDER",
+    focus: "Custom data modeling, security, business logic & declarative app design",
   },
   {
     name: "Salesforce Certified Agentforce Specialist",
     year: "2025",
     badge: "AGENTFORCE",
+    focus: "AI agent configuration, prompts, flows & platform automation",
   },
   {
     name: "Salesforce Certified Platform Foundations",
     year: "2025",
     badge: "FOUNDATIONS",
+    focus: "Core Salesforce architecture, CRM data model & platform workflows",
   },
 ];
 
